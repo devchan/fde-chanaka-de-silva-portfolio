@@ -17,8 +17,18 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: publicPath("/favicon.ico"),
-        sizes: "any",
+        sizes: "16x16 32x32 48x48",
         type: "image/x-icon",
+      },
+      {
+        src: publicPath("/icons/icon-192.png"),
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        src: publicPath("/icons/icon-512.png"),
+        sizes: "512x512",
+        type: "image/png",
       },
     ],
   };

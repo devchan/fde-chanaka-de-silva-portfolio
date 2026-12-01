@@ -79,7 +79,7 @@ const siteJsonLd = {
       description: site.description,
       email: `mailto:${site.email}`,
       url: site.url,
-      image: `${site.url}/opengraph-image`,
+      image: `${site.url}/images/chanaka-de-silva.jpg`,
       sameAs: [site.github, site.linkedin],
       knowsAbout: [
         "Forward Deployed Engineering",

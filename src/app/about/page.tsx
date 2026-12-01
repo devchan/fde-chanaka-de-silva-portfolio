@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { milestones } from "@/data/experience";
 import { values } from "@/data/skills";
 import { site } from "@/data/site";
+import Image from "next/image";
+import { publicPath } from "@/lib/paths";
 
 export const metadata: Metadata = {
   title: "About",
@@ -59,6 +61,16 @@ export default function AboutPage() {
 
           <Reveal delay={0.15}>
             <Card className="h-fit">
+              <div className="px-6 pt-6">
+                <Image
+                  src={publicPath("/images/chanaka-de-silva.webp")}
+                  alt={`Portrait of ${site.name}`}
+                  width={800}
+                  height={800}
+                  sizes="(min-width: 1024px) 360px, 100vw"
+                  className="aspect-square w-full max-w-[360px] rounded-lg object-cover"
+                />
+              </div>
               <CardHeader>
                 <CardTitle>At a glance</CardTitle>
               </CardHeader>

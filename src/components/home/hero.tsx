@@ -50,15 +50,23 @@ export function Hero() {
         animate="show"
         className="relative mx-auto flex max-w-6xl flex-col items-start px-6 pb-20 pt-16 md:pb-28 md:pt-24"
       >
-        <motion.div
-          variants={item}
-          className="glass mb-8 flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          Available for Forward Deployed Engineer consulting engagements
+        <motion.div variants={item} className="mb-8 flex flex-wrap items-center gap-4">
+          <Image
+            src={publicPath("/images/chanaka-de-silva-avatar.webp")}
+            alt={`Portrait of ${site.name}`}
+            width={288}
+            height={288}
+            priority
+            sizes="(min-width: 768px) 96px, 80px"
+            className="h-20 w-20 rounded-full shadow-lg shadow-teal-400/20 md:h-24 md:w-24"
+          />
+          <div className="glass flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Available for Forward Deployed Engineer consulting engagements
+          </div>
         </motion.div>
 
         <motion.h1
