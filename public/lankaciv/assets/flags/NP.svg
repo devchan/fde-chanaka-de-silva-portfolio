@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 36" role="img" aria-label="Northern Province Flag">
+  <rect width="60" height="36" rx="2.5" fill="#1c5da6"/>
+  <rect x="2.5" y="2.5" width="55" height="31" fill="#ffffff"/>
+  <rect x="2.5" y="2.5" width="55" height="10.5" fill="#d92b2b"/>
+  <rect x="2.5" y="13" width="55" height="10" fill="#ffbe29"/>
+  <rect x="2.5" y="23" width="55" height="10.5" fill="#0d6e4f"/>
+  <!-- Golden sun medallion at center -->
+  <circle cx="30" cy="18" r="6.5" fill="#fff5d6" stroke="#b82020" stroke-width="1.2"/>
+  <circle cx="30" cy="18" r="3.6" fill="#eb7400"/>
+</svg>

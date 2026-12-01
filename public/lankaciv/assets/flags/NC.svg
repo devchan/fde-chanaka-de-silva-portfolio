@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 36" role="img" aria-label="North Central Province Flag">
+  <rect width="60" height="36" rx="2.5" fill="#8d153a"/>
+  <rect x="2.5" y="2.5" width="55" height="31" fill="#ffbe29"/>
+  <rect x="5" y="5" width="50" height="26" fill="none" stroke="#8d153a" stroke-width="1"/>
+  <!-- Monumental Rajarata Dagoba (Stupa) silhouette -->
+  <path d="M20 26 A10 10 0 0 1 40 26 Z" fill="#8d153a"/>
+  <rect x="28.2" y="13.5" width="3.6" height="3" fill="#8d153a"/>
+  <polygon points="30,8 31.8,13.5 28.2,13.5" fill="#8d153a"/>
+  <rect x="17" y="26" width="26" height="2.4" rx="1" fill="#8d153a"/>
+</svg>

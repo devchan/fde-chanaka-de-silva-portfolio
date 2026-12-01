@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 36" role="img" aria-label="Uva Province Flag">
+  <rect width="60" height="36" rx="2.5" fill="#ffbe29"/>
+  <rect x="2.5" y="2.5" width="55" height="31" fill="#a81d2c"/>
+  <rect x="5" y="5" width="50" height="26" fill="none" stroke="#ffbe29" stroke-width="1"/>
+  <circle cx="7.5" cy="7.5" r="1.4" fill="#ffbe29"/><circle cx="52.5" cy="7.5" r="1.4" fill="#ffbe29"/><circle cx="7.5" cy="28.5" r="1.4" fill="#ffbe29"/><circle cx="52.5" cy="28.5" r="1.4" fill="#ffbe29"/>
+  <!-- Stylized Golden Hamsa (Royal Swan of Uva) -->
+  <path d="M20 23 C22 26 36 26 40 21 C42 18.5 40 16 37 16.5 C34 17 31 19 28 18
+           C26 17.2 26.5 14 28.5 12.2 C29.8 11 28.5 9.2 26.8 10 C24 11.4 23 15 24 18.5
+           C21.5 18.5 19.2 20.5 20 23 Z" fill="#ffbe29"/>
+</svg>
