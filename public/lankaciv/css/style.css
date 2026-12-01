@@ -660,6 +660,6 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   margin: 0; border-radius: 6px; overflow: hidden;
   background: rgba(255, 235, 190, 0.04); border: 1px solid rgba(201, 164, 92, 0.3);
 }
-.lk-wcard img { width: 100%; height: 118px; object-fit: cover; display: block; }
+.lk-wcard > img { width: 100%; height: 118px; object-fit: cover; display: block; }
 .lk-wcard figcaption { padding: 8px 10px; font-size: 11.5px; line-height: 1.35; }
 .lk-wcard-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; color: var(--gold-bright); }
