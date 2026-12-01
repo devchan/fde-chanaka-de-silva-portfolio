@@ -161,7 +161,8 @@ export function initPedia(data) {
         <p>${esc(s.description)}<br>
         <span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} ·
         <a href="${esc(s.homepage)}" target="_blank" rel="noopener">homepage</a></span></p>
-        <table>${(s.files || []).map((f) => `<tr><td><code>${esc(f.url)}</code></td><td class="muted" style="white-space:nowrap">${esc((f.retrieved || "").slice(0, 10))}<br>${((f.bytes || 0) / 1e6).toFixed(1)} MB</td></tr>`).join("")}</table>`).join("")}`,
+        ${(s.files || []).length ? `<table>${s.files.map((f) => `<tr><td><code>${esc(f.url)}</code></td><td class="muted" style="white-space:nowrap">${esc((f.retrieved || "").slice(0, 10))}<br>${((f.bytes || 0) / 1e6).toFixed(1)} MB</td></tr>`).join("")}</table>` : ""}
+        ${(s.credits || []).length ? `<table>${s.credits.map((c) => `<tr><td><b>${esc(c.subject)}</b><br><span class="muted">${esc(c.artist)}</span></td><td style="white-space:nowrap"><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.license)}</a></td></tr>`).join("")}</table>` : ""}`).join("")}`,
   };
 
   const show = (name) => {
