@@ -2,6 +2,99 @@ import type { ProjectCaseStudy } from "@/lib/types";
 
 export const projects: ProjectCaseStudy[] = [
   // -------------------------------------------------------------------------
+  // LankaCiv — Civilization-style real-data interactive map of Sri Lanka
+  // -------------------------------------------------------------------------
+  {
+    slug: "lankaciv-sri-lanka-strategy-map",
+    title: "LankaCiv — Sri Lanka as a Real-Data 4X Strategy Map",
+    tagline:
+      "A zero-backend, Civilization-style interactive map of Sri Lanka built from GADM boundaries, 145 MB of OpenStreetMap infrastructure, Copernicus DEM 90m elevation, and World Bank macroeconomic data — compiled offline into 15 static JSON bundles and rendered in Canvas 2D.",
+    category: "Data & Analytics",
+    featured: true,
+    year: "2026",
+    role: "Creator & Sole Engineer",
+    stack: [
+      "Python",
+      "GeoPandas",
+      "Shapely",
+      "Osmium",
+      "Canvas 2D",
+      "ES Modules",
+      "OpenStreetMap",
+      "Copernicus DEM",
+      "Playwright",
+      "uv",
+    ],
+    metrics: [
+      { label: "Sri Lanka land hexes", value: "4,069" },
+      { label: "Admin units mapped", value: "9P / 25D / 323DS" },
+      { label: "Static bundle size", value: "2.8 MB" },
+      { label: "Backend servers", value: "0" },
+    ],
+    demoUrl: "/lankaciv/index.html",
+    demoLabel: "Launch Interactive LankaCiv Map",
+    sections: {
+      businessProblem: [
+        "Public geospatial and economic datasets for Sri Lanka are fragmented across disconnected portals: GADM boundary files, raw OpenStreetMap extracts, satellite DEMs, World Bank indicators, and PDF statistical bulletins from DCS and CBSL. Exploring how Sri Lanka's Central Highlands, expressways, railways, power grid, tea and paddy regions, and urban centers interact usually requires GIS desktop tools or heavyweight PostGIS + tile-server stacks.",
+        "Inspired by Andrej Karpathy's MIT-licensed usaciv, I built LankaCiv to turn real Sri Lankan open data into an intuitive, zero-backend interactive atlas that runs smoothly in any browser — complete with Civilization-style yields, City View, 15 map lenses, Advisors, Almanac provenance, and a District/Province Explorer.",
+      ],
+      architecture: [
+        "LankaCiv is split cleanly into two decoupled halves separated by a strict 15-file JSON schema contract: an offline Python ETL pipeline (managed with uv) and a static ES-module Canvas 2D frontend with no bundler, framework, or runtime API dependencies.",
+        "Stage 0 downloads and SHA-256-verifies GADM v4.1 boundaries (25 Districts, 323 DS Divisions), Geofabrik's 145 MB sri-lanka-latest.osm.pbf extract, and World Bank Open Data API indicators. Stage 1 projects Sri Lanka onto an Albers Equal-Area Conic grid centered on 7.8731°N, 80.7718°E at 2.5 km hex radius (76 × 135 cells, 4,069 land hexes) and samples Copernicus DEM GLO-90 elevation for every land hex.",
+        "Stage 2 streams the 145 MB OSM PBF in a single osmium pass to extract 2,854 road hex links (E01–E04 Expressways and A-grade highways), 392 Sri Lanka Railways links, 85 river segments (Mahaweli, Kelani, Kalu, Walawe), 51 power plants, 93 universities, ports, airports, national parks, and building footprints. Stage 3 compiles all 15 static JSON bundles (1.4 MB total) consumed directly by the browser.",
+      ],
+      systemDesign: [
+        "Island-scale Albers projection (lat1=6.5°, lat2=9.2°, R=2.5 km) preserves the ~10,000-cell budget of usaciv's Canvas renderer so offscreen tile caching and LOD sprites stay at 60 fps.",
+        "Dynamic zoom scaling relative to grid.R (25 / grid.R) adapts camera maxScale, city focus, and advisor bounding-box framing from 25 km US hexes to 2.5 km Sri Lanka hexes.",
+        "Transparent data-integrity discipline: real OSM building density spatially disaggregates district populations onto hexes, and every official DCS/CBSL/CEB/NBRO gap is documented in DATA_GAPS.md and surfaced as caveats in lens legends and the in-app Almanac.",
+        "Eager vs. lazy JSON loading: core map files load before first paint, while Citizens, Districts, Disasters, and the 25-District Explorer table load on demand.",
+        "Full DS Division integration: 323 GADM-mapped Divisional Secretariat divisions are indexed for instant '/' and Ctrl+K search and displayed on every land-hex hover tooltip.",
+      ],
+      responsibilities: [
+        "Reverse-engineered all 15 usaciv JSON data contracts and authored SCHEMA.md and DATA_GAPS.md.",
+        "Built the end-to-end Python geospatial ETL pipeline (fetch, Albers hex grid + Copernicus DEM sampling, streaming osmium extraction, and Civilization yield/lens/wonder/trade-corridor compilation).",
+        "Ported and localized the Canvas 2D renderer, camera zoom math, City View, 15 Sri Lanka Map Lenses, Advisors, Explorer, Share card renderer, and Almanac — verifying zero leftover US strings.",
+        "Authored automated Python schema validation (test_data.py) and headless Chromium Playwright E2E tests (test_e2e.py) gating the static bundle.",
+      ],
+      challenges: [
+        {
+          title: "Scaling a continental renderer down by 10× without breaking zoom or framing",
+          description:
+            "Hardcoded scale caps (maxScale = 6, advisor frameBox maxScale = 2.4) assumed 25 km hexes. Scaling camera limits by 25 / grid.R restored crisp city focus, smooth pan/zoom, and accurate advisor bounding-box flights for Sri Lanka's 2.5 km hexes.",
+        },
+        {
+          title: "Handling real-world open-data gaps honestly",
+          description:
+            "Unlike US federal APIs (ACS, BEA, EIA, FEMA), Sri Lankan sub-national statistics are mostly published in PDFs. Rather than silently fabricating numbers, the pipeline combines real OSM vectors, Copernicus DEM slope/elevation, and World Bank totals with published CBSL/DCS baselines and marks every apportioned metric clearly in the UI and Almanac.",
+        },
+        {
+          title: "Rate-limited DEM sampling and 145 MB OSM parsing",
+          description:
+            "Sampling 4,069 hex centers against the Open-Meteo Copernicus DEM API hit HTTP 429 limits on initial runs. Adding incremental JSON caching and exponential backoff made reruns instant, while a single-pass C++-backed osmium handler kept full-island OSM extraction under two minutes.",
+        },
+      ],
+      implementation: [
+        "The ETL pipeline runs via uv with geopandas, shapely, h3, osmium, pandas, numpy, and requests. Trade corridors between Sri Lanka's 9 Provinces are routed along the real OSM road and rail hex graph using Dijkstra shortest paths.",
+        "Sri Lanka's 15 Wonders (Sigiriya, Temple of the Tooth, Galle Fort, Ruwanwelisaya, Parakrama Samudra, Sinharaja Forest Reserve, Victoria Dam, Lotus Tower, Yala, Wilpattu, Horton Plains, Udawalawe, and the Universities of Peradeniya, Colombo, and Moratuwa) and 45 resource sites (Ceylon Tea, Blue Sapphires, Bogala Vein Graphite, Ceylon Cinnamon, Pulmoddai Mineral Sands, Eppawala Phosphate, and CEB hydro/coal/LNG/wind/solar plants) sit on their real coordinates.",
+        "The self-contained 2.8 MB static bundle lives in public/lankaciv/ and exports cleanly with Next.js static export for GitHub Pages.",
+      ],
+      results: [
+        "4,069 real Sri Lanka land hexes validated strictly within Sri Lanka's geographic bounding box (lat 5.94°–9.82°N, lon 79.65°–81.86°E) with zero NaN or null coordinates.",
+        "All 15 JSON contracts pass automated schema validation; headless Chromium E2E tests pass with HTTP 200, 0 console errors, 0 failed requests, and verified City View, Lens switching, and Explorer rendering.",
+        "Complete localization audit verified 0 user-visible US strings remaining across the entire frontend, Share card generator, City View, and Advisors.",
+        "Ships as a 2.8 MB zero-backend static web app with instant CDN load times.",
+      ],
+      lessonsLearned: [
+        "Compiling complex geospatial data offline into strict static JSON contracts eliminates an entire class of backend infrastructure, latency, and hosting costs.",
+        "Automated E2E browser checks plus static string audits catch subtle localization and zoom-scale bugs (like hardcoded Share card footers and 25 km camera caps) that manual clicking misses.",
+      ],
+      futureImprovements: [
+        "Ingest official DCS 2024 Census microdata tables as soon as machine-readable CSV releases become available.",
+        "Add a historical timeline slider for provincial GDP and multi-year monsoon rainfall / flood event replay.",
+      ],
+    },
+  },
+  // -------------------------------------------------------------------------
   // Enterprise AI Invoice Processing Platform (personal production-grade build)
   // -------------------------------------------------------------------------
   {

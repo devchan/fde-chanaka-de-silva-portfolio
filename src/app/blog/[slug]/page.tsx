@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ContentRenderer } from "@/components/shared/content-renderer";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/ui/section";
 import { blogPosts, getPost } from "@/data/blog";
 import { site } from "@/data/site";
+import { publicPath } from "@/lib/paths";
 import { formatDate } from "@/lib/utils";
 
 type Props = {
@@ -92,6 +93,19 @@ export default async function BlogPostPage({ params }: Props) {
             </span>
           ))}
         </div>
+        {post.demoUrl && (
+          <div className="mt-5">
+            <a
+              href={publicPath(post.demoUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-accent/20"
+            >
+              {post.demoLabel ?? "Launch Interactive Demo"}
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        )}
       </PageHero>
       <Section className="pb-28">
         <article className="mx-auto max-w-3xl">

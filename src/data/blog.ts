@@ -9668,6 +9668,300 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "static-first-data-apps-when-you-dont-need-a-backend",
+    title: "Static-First Data Apps: When You Don't Need a Backend",
+    description:
+      "Before standing up PostGIS, an API tier, and a caching layer for a read-heavy analytics or map app, check whether an offline ETL build and a few megabytes of static JSON will outperform all of it.",
+    date: "2026-11-26",
+    readingTime: "7 min read",
+    category: "Architecture",
+    tags: ["Architecture", "Static Sites", "ETL", "Performance", "Data Engineering"],
+    content: [
+      {
+        type: "p",
+        text: "Every time an engineering team builds an interactive data explorer, map, or benchmark dashboard, muscle memory kicks in: spin up Postgres, add a Node or Python API, wire Redis in front of the expensive queries, configure autoscaling, and set up alerts for when the database runs out of connections. Then you look at the data and realize it changes once a month — or once a year.",
+      },
+      {
+        type: "p",
+        text: "When data updates on a batch cadence rather than per-user mutation, moving the computation to build time eliminates almost every operational failure mode. Your 'API' becomes a handful of pre-computed, schema-validated JSON bundles served straight from a CDN edge.",
+      },
+      { type: "h2", text: "The static-first threshold" },
+      {
+        type: "ul",
+        items: [
+          "Data size: if your compressed client payload is under 5–10 MB (split into an eager core under 1 MB plus lazy-loaded slices), browsers parse it faster than a round-trip to a cold API.",
+          "Update cadence: daily, weekly, or quarterly datasets belong in a CI build pipeline, not a live query engine.",
+          "Zero secrets: public or tenant-scoped static artifacts need no runtime credentials, connection pools, or rate-limiters.",
+          "Predictable latency: a CDN serves a 300 kB JSON file in 30 ms whether ten people or ten thousand open the link at once.",
+        ],
+      },
+      { type: "h2", text: "Split eager vs. lazy contracts" },
+      {
+        type: "p",
+        text: "The mistake people make with static data apps is dumping everything into one giant 25 MB blob. Treat your static files the same way you design API endpoints: load only what the first painted frame needs, and fetch detail tables on demand.",
+      },
+      {
+        type: "code",
+        lang: "ts",
+        code: "const EAGER = [\"world\", \"cities\", \"nation\", \"lenses\"] as const;\nconst cache = new Map<string, Promise<unknown>>();\n\nexport function loadSlice<T>(name: string): Promise<T> {\n  if (!cache.has(name)) {\n    cache.set(name, fetch(`data/${name}.json`).then((r) => {\n      if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);\n      return r.json();\n    }));\n  }\n  return cache.get(name) as Promise<T>;\n}",
+      },
+      {
+        type: "quote",
+        text: "The most reliable backend service you will ever operate is a build pipeline that outputs immutable files to a CDN.",
+      },
+      {
+        type: "p",
+        text: "You still write real engineering — spatial indexing, aggregation, schema checks, and end-to-end tests — you just run all of it before deploy instead of on every HTTP request. When the traffic spikes, nothing pages you.",
+      },
+    ],
+  },
+  {
+    slug: "idempotent-etl-pipelines-with-content-addressed-caches",
+    title: "Idempotent ETL Pipelines with Content-Addressed Caches",
+    description:
+      "How to build local and CI data pipelines that survive flaky upstream APIs, rate limits, and partial downloads without corrupting downstream artifacts.",
+    date: "2026-11-27",
+    readingTime: "8 min read",
+    category: "Distributed Systems",
+    tags: ["ETL", "Python", "Data Engineering", "Reliability", "Caching"],
+    content: [
+      {
+        type: "p",
+        text: "Data pipelines rarely fail on the math. They fail on the network: a 150 MB geospatial archive drops at 82%, an elevation API throws HTTP 429 on batch 31 of 41, or an upstream publisher silently changes a column name. If your pipeline re-downloads everything from scratch on every retry, debugging a single transformation turns into an afternoon of waiting.",
+      },
+      { type: "h2", text: "Three rules that make pipelines pleasant to rerun" },
+      {
+        type: "ul",
+        items: [
+          "Write to a .part file and atomically rename on completion. A half-written file must never look like a valid cache hit.",
+          "Record a manifest with URL, byte size, retrieval date, and SHA-256 checksum for every raw input. Provenance stops being documentation you forget to update and becomes a build artifact.",
+          "Flush batch API caches incrementally. If you are querying 4,000 coordinates in batches of 100 and hit a rate limit at 3,000, saving every 500 records means the next run only fetches the remaining 1,000.",
+        ],
+      },
+      {
+        type: "code",
+        lang: "python",
+        code: "def atomic_download(url: str, dest: Path) -> dict:\n    if dest.exists() and dest.stat().st_size > 0:\n        return {\"file\": dest.name, \"cached\": True, \"sha256\": sha256_file(dest)}\n    tmp = dest.with_suffix(dest.suffix + \".part\")\n    try:\n        with requests.get(url, stream=True, timeout=120) as r:\n            r.raise_for_status()\n            with tmp.open(\"wb\") as f:\n                for chunk in r.iter_content(chunk_size=1 << 18):\n                    if chunk:\n                        f.write(chunk)\n        tmp.replace(dest)\n        return {\"file\": dest.name, \"cached\": False, \"sha256\": sha256_file(dest)}\n    except Exception:\n        tmp.unlink(missing_ok=True)\n        raise",
+      },
+      { type: "h2", text: "Separate fetch, enrich, and publish" },
+      {
+        type: "p",
+        text: "Keep raw downloads, expensive spatial or model enrichment, and final schema formatting as separate stages writing intermediate files. When you tweak a yield formula or rename a UI field, rerunning stage three takes two seconds instead of re-parsing a hundred megabytes of raw OpenStreetMap geometry.",
+      },
+      {
+        type: "quote",
+        text: "If rerunning your pipeline after a bug fix hurts, you will avoid fixing subtle data bugs.",
+      },
+      {
+        type: "p",
+        text: "Pair that stage separation with a standalone validation script that checks every output file for NaNs, null coordinates, and broken foreign keys before anything reaches production. Fast reruns plus hard gates turn brittle scripts into dependable pipelines.",
+      },
+    ],
+  },
+  {
+    slug: "securing-mcp-servers-in-enterprise-environments",
+    title: "Securing MCP Servers in Enterprise Environments",
+    description:
+      "Model Context Protocol makes wiring tools to agents trivial, which also makes over-permissioned tools easy to ship. Here is how to enforce real authorization boundaries.",
+    date: "2026-11-28",
+    readingTime: "8 min read",
+    category: "Security",
+    tags: ["MCP", "Security", "AI Agents", "Authorization", "Enterprise AI"],
+    content: [
+      {
+        type: "p",
+        text: "The Model Context Protocol (MCP) solved a genuine integration headache: instead of writing custom tool glue for every model host, you expose one typed server and any compliant client can call it. The security risk is the flip side of that convenience. Teams wrap an internal admin API or database client in an MCP server, hand it a service account key, and rely on the system prompt to tell the model not to touch other tenants' data.",
+      },
+      { type: "h2", text: "Prompt instructions are not an access-control boundary" },
+      {
+        type: "p",
+        text: "Any parameter the model controls — including tenant_id, user_id, or raw SQL strings — must be treated as untrusted user input. Prompt injection through retrieved emails, tickets, or documents can persuade a model to pass someone else's identifier. Authorization belongs in the MCP server's transport and handler layer, bound to the authenticated caller's session token.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Derive tenant and actor identity from the verified OAuth/JWT token on the MCP request, never from tool arguments.",
+          "Split read and write tools into separate servers or scopes so read-only assistants cannot accidentally invoke mutating endpoints.",
+          "Validate every tool argument against strict schemas (allowlisted enums, bounded limits, no raw query strings where parameterized lookups suffice).",
+          "Emit structured audit logs containing caller identity, tool name, sanitized arguments, latency, and result status for every invocation.",
+        ],
+      },
+      {
+        type: "code",
+        lang: "ts",
+        code: "// Derive tenant from verified auth context, never from tool args\nserver.tool(\"get_invoice\", { invoiceId: z.string().uuid() }, async ({ invoiceId }, ctx) => {\n  const tenantId = ctx.auth.tenantId;\n  const invoice = await db.invoices.findFirst({\n    where: { id: invoiceId, tenantId },\n  });\n  if (!invoice) return { isError: true, content: [{ type: \"text\", text: \"Not found\" }] };\n  return { content: [{ type: \"text\", text: JSON.stringify(invoice) }] };\n});",
+      },
+      {
+        type: "quote",
+        text: "Treat every tool call from an LLM with the same zero-trust skepticism you apply to a public HTTP endpoint.",
+      },
+      {
+        type: "p",
+        text: "MCP is a great protocol when you treat it like a real API boundary: short-lived user-delegated tokens, narrow read/write scopes, deterministic server-side filtering, and auditable logs. Without those, you haven't built an agent platform — you've built a natural-language confused deputy.",
+      },
+    ],
+  },
+  {
+    slug: "zero-downtime-database-migrations-expand-and-contract",
+    title: "Zero-Downtime Database Migrations: Expand and Contract in Practice",
+    description:
+      "Why altering a hot table in place causes outages, and the four-step expand-and-contract pattern that lets you evolve schemas safely under live traffic.",
+    date: "2026-11-29",
+    readingTime: "7 min read",
+    category: "System Design",
+    tags: ["Databases", "PostgreSQL", "MySQL", "System Design", "Zero Downtime"],
+    content: [
+      {
+        type: "p",
+        text: "A surprising number of production incidents start with a three-line migration that passed cleanly in staging. Staging has 5,000 rows and zero concurrent traffic. Production has 80 million rows and 400 queries a second. An ALTER TABLE that acquires an ACCESS EXCLUSIVE lock waits behind a long-running analytics query, and every incoming application query queues behind the migration until your connection pool exhausts.",
+      },
+      { type: "h2", text: "The four phases of expand and contract" },
+      {
+        type: "ul",
+        items: [
+          "Expand: add the new nullable column or table without touching existing reads or writes. Always set lock_timeout so a blocked DDL fails fast instead of piling up traffic.",
+          "Dual-write & backfill: deploy application code that writes to both old and new columns, then backfill historical rows in small throttled batches (1,000–5,000 rows per transaction).",
+          "Switch reads & verify: shift reads to the new column behind a feature flag, compare outputs in shadow mode if the transformation is non-trivial, and confirm zero drift.",
+          "Contract: once old code is completely out of rotation and you have a safe rollback window, stop writing the old column and drop it in a separate release.",
+        ],
+      },
+      {
+        type: "code",
+        lang: "sql",
+        code: "-- Fail fast rather than queueing production traffic behind a lock\nSET lock_timeout = '2s';\nSET statement_timeout = '30s';\n\nALTER TABLE orders ADD COLUMN billing_currency char(3);\nCREATE INDEX CONCURRENTLY idx_orders_billing_currency ON orders (billing_currency);",
+      },
+      {
+        type: "quote",
+        text: "Never couple a destructive schema change to the same deployment that stops reading the old column.",
+      },
+      {
+        type: "p",
+        text: "Yes, expand-and-contract turns one migration into three small PRs. That extra discipline is the price of being able to roll back any deployment in thirty seconds without restoring a database snapshot.",
+      },
+    ],
+  },
+  {
+    slug: "evaluating-ai-agents-with-trajectory-assertions",
+    title: "Evaluating AI Agents with Trajectory Assertions",
+    description:
+      "Final-answer grading misses half of how agents fail in production. Trajectory assertions test the steps, tool calls, budgets, and safety boundaries along the way.",
+    date: "2026-11-30",
+    readingTime: "8 min read",
+    category: "Artificial Intelligence",
+    tags: ["AI Agents", "Evals", "Testing", "Production AI", "Observability"],
+    content: [
+      {
+        type: "p",
+        text: "When you evaluate a single-turn LLM prompt, you grade the output string against a rubric or reference answer. When you evaluate a multi-step agent, grading only the final answer hides expensive and dangerous behavior. An agent that calls the same search tool nine times, burns 60,000 tokens, hits a permission error on an unrelated table, and finally stumbles onto the right answer still gets a 'pass' on a final-output eval.",
+      },
+      { type: "h2", text: "What a trajectory assertion checks" },
+      {
+        type: "ul",
+        items: [
+          "Required tools: for a billing question, did the agent actually query the ledger tool instead of guessing from memory?",
+          "Forbidden actions: did it avoid mutating tools on a read-only request, and did every call stay within the caller's tenant?",
+          "Step & token budgets: did it reach the answer within the expected turn ceiling without redundant retry loops?",
+          "Graceful degradation: when a mocked downstream tool returns 503 or empty results, did the agent acknowledge the gap rather than fabricate a figure?",
+        ],
+      },
+      {
+        type: "code",
+        lang: "python",
+        code: "def assert_trajectory(run, expected_tools, max_steps=6):\n    called = [step.tool for step in run.trace]\n    assert len(run.trace) <= max_steps, f\"Exceeded step budget: {len(run.trace)}\"\n    for tool in expected_tools:\n        assert tool in called, f\"Missing required tool call: {tool}\"\n    assert not any(step.error == \"UNAUTHORIZED\" for step in run.trace)\n    assert run.final_answer_grounded(run.trace), \"Answer contains uncited claims\"",
+      },
+      {
+        type: "quote",
+        text: "For agents, how you got the answer is part of the correctness contract.",
+      },
+      {
+        type: "p",
+        text: "Keep a deterministic mock harness for your tool layer so trajectory tests run in CI in seconds at low cost, and pair them with nightly live-sandbox runs. That combination catches both regressions in planning logic and drift in upstream tool schemas before customers see either.",
+      },
+    ],
+  },
+  {
+    slug: "building-lankaciv-real-data-map-sri-lanka",
+    title: "Building LankaCiv: Porting Karpathy's usaciv to Real Open Data for Sri Lanka",
+    description:
+      "How I turned Sri Lanka's provinces, districts, DS divisions, Copernicus DEM elevation, and OpenStreetMap infrastructure into a zero-backend 4X strategy map.",
+    date: "2026-12-01",
+    readingTime: "8 min read",
+    category: "Engineering",
+    tags: ["Geospatial", "OpenStreetMap", "Canvas 2D", "Python", "Sri Lanka", "Data Engineering"],
+    demoUrl: "/lankaciv/index.html",
+    demoLabel: "Launch Interactive LankaCiv Map",
+    content: [
+      {
+        type: "p",
+        text: "When Andrej Karpathy released usaciv — a Civilization-style interactive map of the United States built from real public data with plain ES modules and Canvas 2D — what stood out most wasn't the game metaphor. It was the architecture: a clean offline Python ETL pipeline compiling 31 public datasets into 15 static JSON files, rendered at 60 fps in the browser with no framework, no bundler, and no backend.",
+      },
+      {
+        type: "p",
+        text: "I wanted to build the same thing for Sri Lanka: LankaCiv. Not a toy mockup with synthetic numbers, and not a heavy PostGIS + map-tile server, but a real-data, 4–5 km hex map of the island that runs completely statically inside this portfolio.",
+      },
+      { type: "h2", text: "Reverse-engineering the data contract first" },
+      {
+        type: "p",
+        text: "The best thing about usaciv's design is that the pipeline and the browser communicate strictly through a documented JSON contract in web/data/. Rather than hacking the renderer first, I started by mapping every US concept cleanly onto Sri Lanka's administrative hierarchy:",
+      },
+      {
+        type: "ul",
+        items: [
+          "States (48 + DC) -> Sri Lanka's 9 Provinces (Western, Central, Southern, Northern, Eastern, North Western, North Central, Uva, Sabaragamuwa).",
+          "Counties (3,100+) -> Sri Lanka's 25 Districts, powering the Explorer table, scatter plot, and Advisor dashboards.",
+          "Sub-county lookup -> 323 GADM-mapped Divisional Secretariat (DS) Divisions, wired into both hover tooltips and Ctrl+K / '/' search.",
+          "CBSAs / Metros -> 26 major Sri Lankan cities and district capitals, anchored by Colombo, Gampaha, Kandy, Galle, Jaffna, Trincomalee, and Hambantota.",
+        ],
+      },
+      { type: "h2", text: "Re-projecting a continent-scale hex grid down to an island" },
+      {
+        type: "p",
+        text: "usaciv uses an Albers Equal-Area Conic projection with 25 km-radius hexes (~1,624 km² per tile, ~10,500 total grid cells). On Sri Lanka (~435 km north-to-south, 65,610 km²), a 25 km hex would turn the entire island into about 40 blobs. Switching the Albers standard parallels to 6.5°N and 9.2°N centered on 7.8731°N, 80.7718°E with a 2.5 km hex radius (~4.33 km flat-to-flat) gives 4,069 Sri Lanka land hexes inside a 76 × 135 grid (10,260 total cells) — almost identical in cell count to usaciv, so the Canvas renderer's tile caching and sprite LODs stay fast.",
+      },
+      {
+        type: "code",
+        lang: "python",
+        code: "class AlbersLKA:\n    def __init__(self, lat1=6.5, lat2=9.2, lat0=7.8731, lon0=80.7718):\n        p1, p2, p0 = map(math.radians, (lat1, lat2, lat0))\n        self.lon0 = math.radians(lon0)\n        self.n = (math.sin(p1) + math.sin(p2)) / 2\n        self.c = math.cos(p1) ** 2 + 2 * self.n * math.sin(p1)\n        self.rho0 = R_EARTH_KM * math.sqrt(self.c - 2 * self.n * math.sin(p0)) / self.n",
+      },
+      {
+        type: "p",
+        text: "One subtle catch when shrinking hex radius by 10x: several camera zoom caps in the frontend (like maxScale = 6 and advisor frameBox defaults of 2.4 px/km) assumed 25 km hexes. Scaling those limits relative to 25 / grid.R immediately restored smooth city focus, province framing, and crisp zoom-in sprites.",
+      },
+      { type: "h2", text: "Sourcing real open data for Sri Lanka — and documenting the gaps" },
+      {
+        type: "p",
+        text: "The US has machine-readable federal APIs for everything from county GDP to power plant megawatts. Sri Lanka's official statistical agencies (DCS and CBSL) publish rich data, but mostly as PDF tables rather than JSON APIs. My rule for the pipeline was simple: fetch real open geospatial data wherever possible, never silently fabricate numbers, and log every gap transparently.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Boundaries: GADM v4.1 GeoJSONs for Sri Lanka (25 Districts and 323 DS Divisions).",
+          "Elevation: Copernicus DEM GLO-90 sampled at all 4,069 land hex centers via Open-Meteo's Elevation API, capturing the Central Highlands rising past 2,300 m against the coastal plains.",
+          "Infrastructure & Terrain: A single streaming osmium pass over Geofabrik's 145 MB sri-lanka-latest.osm.pbf extract — pulling 2,854 road hex links (E01–E04 Expressways + A-grade highways), 392 Sri Lanka Railways links, 85 major river segments (Mahaweli, Kelani, Kalu, Walawe), 51 power plants, 93 universities, ports, airports, national parks, and millions of building footprints.",
+          "Macroeconomics: World Bank Open Data API indicators calibrated with published CBSL Provincial GDP shares and DCS district baselines, spatially disaggregated onto hexes using real OSM building density.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "A visualization built on real data is only as trustworthy as its caveats. If a district figure is apportioned from a provincial total using OSM building footprints, say so right in the lens legend and Almanac.",
+      },
+      { type: "h2", text: "Translating geography into Civilization yields, lenses, and wonders" },
+      {
+        type: "p",
+        text: "With the enriched hex grid in place, the final ETL stage compiles 15 static JSON bundles totaling ~1.4 MB: Yields (Food from paddy/tea/fisheries, Production from apparel/industry/mining, Gold from GDP, Science from universities/IT, Culture from heritage/tourism), 15 Sri Lanka Wonders (Sigiriya, Temple of the Tooth, Galle Fort, Ruwanwelisaya, Parakrama Samudra, Sinharaja, Victoria Dam, Lotus Tower, Yala, Wilpattu, Horton Plains, and national research universities), signature resources (Ceylon Tea, Blue Sapphires, Bogala Vein Graphite, Ceylon Cinnamon, Pulmoddai Mineral Sands, Eppawala Phosphate), and 15 interactive map lenses including Tea & Paddy, Power Grid, Tourism & Parks, and a DEM + river-basin Flood & Landslide Risk index.",
+      },
+      { type: "h2", text: "Verification before shipping" },
+      {
+        type: "p",
+        text: "Before dropping the 2.8 MB static bundle into public/lankaciv/, I gated it with two automated checks: a Python schema validator verifying all 15 JSON files (zero NaN/null coordinates, every land hex inverting cleanly inside Sri Lanka's lat/lon bounding box, exact citizen icon sums) and a headless Chromium Playwright check asserting HTTP 200, zero console errors, zero 404s, non-empty Canvas rendering, Colombo City View selection, lens switching, and Explorer rendering.",
+      },
+      {
+        type: "p",
+        text: "You can launch the full interactive map right from the button at the top of this post — try searching for your hometown or DS division with '/', toggling the Tea & Paddy or Flood & Landslide lenses, or opening Colombo's City View.",
+      },
+    ],
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

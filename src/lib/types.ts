@@ -53,6 +53,9 @@ export interface ProjectCaseStudy {
   sections: ProjectSections;
   /** Optional id of a diagram on the Architecture page. */
   diagramId?: string;
+  /** Optional interactive static demo path under public/, e.g. "/lankaciv/index.html" */
+  demoUrl?: `/${string}`;
+  demoLabel?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -100,6 +103,9 @@ export interface BlogPost {
   readingTime: string;
   category: BlogCategory;
   tags: string[];
+  /** Optional interactive static demo path under public/, e.g. "/lankaciv/index.html" */
+  demoUrl?: `/${string}`;
+  demoLabel?: string;
   content: ContentBlock[];
 }
 

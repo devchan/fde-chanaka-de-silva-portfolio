@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { DiagramRenderer } from "@/components/diagrams/diagram-renderer";
 import { MetricGrid } from "@/components/shared/metric-grid";
@@ -11,6 +11,7 @@ import { Section } from "@/components/ui/section";
 import { getDiagram } from "@/data/diagrams";
 import { getProject, projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { publicPath } from "@/lib/paths";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -100,6 +101,19 @@ export default async function ProjectDetailPage({ params }: Props) {
             </span>
           ))}
         </div>
+        {project.demoUrl && (
+          <div className="mt-5">
+            <a
+              href={publicPath(project.demoUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition hover:bg-accent/20"
+            >
+              {project.demoLabel ?? "Launch Interactive Demo"}
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        )}
       </PageHero>
 
       <Section>
