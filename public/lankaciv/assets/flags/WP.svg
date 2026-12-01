@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 36" role="img" aria-label="Western Province Flag">
-  <rect width="60" height="36" rx="2.5" fill="#ffbe29"/>
-  <rect x="2.5" y="2.5" width="55" height="31" fill="#8d153a"/>
-  <rect x="5" y="5" width="50" height="26" fill="none" stroke="#ffbe29" stroke-width="1"/>
-  <circle cx="7.5" cy="7.5" r="1.4" fill="#ffbe29"/><circle cx="52.5" cy="7.5" r="1.4" fill="#ffbe29"/><circle cx="7.5" cy="28.5" r="1.4" fill="#ffbe29"/><circle cx="52.5" cy="28.5" r="1.4" fill="#ffbe29"/>
-  <!-- Stylized golden swan & maritime wave crest -->
-  <path d="M16 25 Q23 22 30 25 T44 25" fill="none" stroke="#ffbe29" stroke-width="1.5" opacity="0.8"/>
-  <g transform="translate(30,16.5) scale(0.82)" fill="#ffbe29"><rect x="-11" y="-10" width="1.8" height="9.5" rx="0.5"/><rect x="-12.5" y="-1.5" width="4.8" height="1.3" rx="0.4"/><path d="M-5 -6 C-7 -6 -8 -4.5 -7.5 -3 L-10 -2 L-10 0 L-6 0 C-6.6 2.2 -6.5 4.5 -6 6.8 L-8.8 10.5 L-6.4 11.2 L-3.8 7.5 L0.5 7.5 L-0.4 11.2 L2 11.2 L3.2 7.5 L6.4 11.2 L8.6 10.5 L6.2 5.6 C7.4 2.5 6.8 -1 4.6 -2.6 C7 -4 9.2 -5.5 10.2 -8.2 C10.8 -9.8 9.2 -11 7.8 -10 C6.6 -9 7.2 -7.4 8 -7.4 C7 -5.6 5.2 -4.2 3.2 -3.4 C1.6 -4.8 -0.6 -5.2 -2.2 -4.8 C-1.8 -6 -3.2 -6.6 -5 -6 Z"/></g>
-</svg>

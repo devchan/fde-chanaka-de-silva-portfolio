@@ -4,7 +4,18 @@ import { esc } from "./format.js";
 export const BRAND_CREST = "assets/brand/lankaciv-crest.svg";
 export const NATIONAL_FLAG = "assets/flags/LK.svg";
 
-const PROVINCE_FLAGS = new Set(["WP", "CP", "SP", "NP", "EP", "NW", "NC", "UV", "SG"]);
+const FLAG_FILES = {
+  LK: "LK.svg",
+  WP: "WP.png",
+  CP: "CP.png",
+  SP: "SP.png",
+  NP: "NP.svg",
+  EP: "EP.png",
+  NW: "NW.svg",
+  NC: "NC.png",
+  UV: "UV.svg",
+  SG: "SG.png",
+};
 
 export const WONDER_IDS = new Set([
   "lk-sigiriya", "lk-dalada", "lk-galle-fort", "lk-ruwanwelisaya", "lk-parakrama",
@@ -35,12 +46,13 @@ const PROVINCE_HERO_CITY = {
   SG: { file: "kandy.webp", caption: "Sabaragamuwa Province · Gem Valleys & Rainforests" },
 };
 
-/** Returns an <img> tag for a Sri Lankan Province flag (or national flag for 'LK'). */
+/** Returns an <img> tag for an official unmodified Sri Lankan Province flag (or national flag for 'LK'). */
 export function flagImg(abbr, { cls = "lk-flag", alt = "" } = {}) {
   const code = String(abbr || "").toUpperCase();
-  if (code === "LK") return `<img class="${cls}" src="${NATIONAL_FLAG}" alt="${esc(alt || "Flag of Sri Lanka")}" loading="lazy">`;
-  if (!PROVINCE_FLAGS.has(code)) return "";
-  return `<img class="${cls}" src="assets/flags/${code}.svg" alt="${esc(alt || `${code} Province flag`)}" loading="lazy">`;
+  const file = FLAG_FILES[code];
+  if (!file) return "";
+  const label = alt || (code === "LK" ? "Flag of Sri Lanka" : `${code} Province flag`);
+  return `<img class="${cls}" src="assets/flags/${file}" alt="${esc(label)}" loading="lazy">`;
 }
 
 /** Returns { src, caption } for a Wonder id, or null if none exists. */
