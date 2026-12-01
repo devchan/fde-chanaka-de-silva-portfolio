@@ -40,7 +40,8 @@ export function initHelp() {
       </section>`).join("")}</div>
     <p class="help-foot">Every number traces back to public data: open the <b>Almanac</b> for sources.
       The link in the address bar always reopens this exact view.
-      Built from open Sri Lanka geospatial data (GADM, OpenStreetMap, Copernicus DEM, World Bank), ported from Andrej Karpathy's MIT-licensed <code>usaciv</code>.</p>`;
+      Built from open Sri Lanka geospatial data (GADM, OpenStreetMap, Copernicus DEM, World Bank), ported from Andrej Karpathy's MIT-licensed <code>usaciv</code>.
+      Independent open-data project — not affiliated with or endorsed by the Government of Sri Lanka or Provincial Councils.</p>`;
 
   const close = () => {
     if (modal.hidden) return;

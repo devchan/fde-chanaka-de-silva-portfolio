@@ -43,7 +43,8 @@ export function initPedia(data) {
       <p>Drag or arrow keys / WASD to pan · scroll, +/– or double-click to zoom · click a city or a province to open it ·
       / or ⌘K to search cities, provinces &amp; DS divisions · L to cycle lenses · R to show or hide resources · ? for all shortcuts · Esc to close.</p>
       <p>The address bar always holds a link to what you're looking at (lens, selection and view); use <i>Share</i> to copy it
-      or to download a picture.</p>`,
+      or to download a picture.</p>
+      <p class="muted">Independent open-data visualization project — not affiliated with or endorsed by the Government of Sri Lanka or Provincial Councils. Provincial and national flags are displayed solely for geographic identification.</p>`,
     Yields: () => `
       ${h2("y-production", "⚙️", "Yields")}
       <p>Civilization's yields mapped onto real Sri Lankan measures. Job-based yields reflect workers across agriculture,
