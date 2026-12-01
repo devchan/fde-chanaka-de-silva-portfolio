@@ -68,7 +68,7 @@ export function mount(ctx) {
   }
 
   // --- density --------------------------------------------------------------------------------------------------
-    "Districts by residents per km² (log scale). Switch to <i>people</i> to weight each district by its population: Western Province concentrates a large share of Sri Lankans on a small share of the island.",
+  const dBody = section(el, { title: "Population density", note: "Districts by residents per km² (log scale). Switch to <i>people</i> to weight each district by its population: Western Province concentrates a large share of Sri Lankans on a small share of the island." });
   const dCtl = document.createElement("div");
   dCtl.className = "adv-row";
   dBody.appendChild(dCtl);
