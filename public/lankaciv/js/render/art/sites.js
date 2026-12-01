@@ -479,9 +479,11 @@ export const WONDER_KINDS = {
 export const WONDER_MOTIFS = {
   natural: ["peak", "canyon", "forest", "desert", "geyser", "coast", "bridge", "dam", "arch", "obelisk"],
   university: ["hall", "redhall", "spire"],
-  landmark: ["statue", "mission", "gantry", "mound", "adobe", "ballpark", "brickhall", "rotunda", "carved", "quarter", "flight", "spike", "dam", "obelisk", "arch", "memorial"],
+  landmark: ["sigiriya", "stupa", "dalada", "lotus_tower", "galle_fort", "wewa", "statue", "mission", "gantry", "mound", "adobe", "ballpark", "brickhall", "rotunda", "carved", "quarter", "flight", "spike", "dam", "obelisk", "arch", "memorial"],
 };
 export const MOTIF_LABELS = {
+  sigiriya: "Sigiriya Lion Rock", stupa: "Great Stupa (Dagoba)", dalada: "Kandyan Temple", lotus_tower: "Lotus Tower",
+  galle_fort: "Coastal Dutch Fort", wewa: "Ancient Royal Tank",
   peak: "Snow peak", canyon: "Canyon", forest: "Forest", desert: "Desert", geyser: "Hot springs & geysers", coast: "Coast & lighthouse",
   bridge: "Bridge", dam: "Dam", arch: "Steel arch", obelisk: "Obelisk", hall: "Domed hall", redhall: "Domed hall (red)",
   spire: "Bell tower", statue: "Statue", mission: "Mission", gantry: "Launch tower", mound: "Earth mound", adobe: "Pueblo",
@@ -1251,7 +1253,167 @@ function paintSpike(g, upx) {
   g.fillRect(0.32, -0.96, 0.03, 0.9);
 }
 
+// --- Sri Lanka bespoke wonder motifs --------------------------------------------------------------------------------
+
+function paintSigiriya(g, upx) {
+  // Lush emerald jungle skirt
+  poly(g, [-0.94, 0.36, -0.78, -0.02, -0.45, 0.04, 0.48, 0.04, 0.82, -0.02, 0.94, 0.36]);
+  fillInk(g, upx, "#2d6a36", 0.9);
+  // Iconic flat-topped Lion Rock granite monolith
+  poly(g, [-0.56, 0.24, -0.52, -0.36, -0.62, -0.82, -0.42, -0.96, 0.44, -0.96, 0.62, -0.78, 0.5, -0.34, 0.56, 0.24]);
+  fillInk(g, upx, "#9e6844", 1.1);
+  // Warm sunlit face & darker eastern shadow
+  poly(g, [0.1, -0.96, 0.44, -0.96, 0.62, -0.78, 0.5, -0.34, 0.56, 0.24, 0.14, 0.24]);
+  g.fillStyle = "rgba(42,18,8,.28)";
+  g.fill();
+  // Terraced summit palace ruins
+  g.beginPath();
+  g.rect(-0.34, -1.08, 0.68, 0.12);
+  g.rect(-0.18, -1.16, 0.36, 0.08);
+  fillInk(g, upx, "#e4c48a", 0.85);
+  // Terraced water garden pools at base
+  g.fillStyle = "#4fa4c8";
+  g.fillRect(-0.36, 0.24, 0.28, 0.09);
+  g.fillRect(0.08, 0.24, 0.28, 0.09);
+}
+
+function paintStupa(g, upx) {
+  // Ruwanwelisaya Great Stupa: gleaming white bubble dagoba + golden kot-karella spire
+  // Elephant terrace wall
+  g.beginPath();
+  g.rect(-0.84, 0.16, 1.68, 0.2);
+  fillInk(g, upx, "#dcd2be", 0.95);
+  // Three basal rings (pesavalalu)
+  g.beginPath();
+  g.ellipse(0, 0.16, 0.72, 0.12, 0, 0, TAU);
+  fillInk(g, upx, "#ede6d6", 0.8);
+  // Monumental white bubble dome
+  g.beginPath();
+  g.arc(0, 0.12, 0.66, Math.PI, 0);
+  g.closePath();
+  fillInk(g, upx, "#f8f5ec", 1.1);
+  // Soft shading on right side of dome
+  g.beginPath();
+  g.arc(0, 0.12, 0.66, -Math.PI * 0.35, 0);
+  g.lineTo(0.18, 0.12);
+  g.closePath();
+  g.fillStyle = "rgba(110,95,70,.16)";
+  g.fill();
+  // Square harmika (hataras kotuwa)
+  g.beginPath();
+  g.rect(-0.14, -0.68, 0.28, 0.18);
+  fillInk(g, upx, "#ece4d2", 0.9);
+  // Golden conical spire (kot-karella) + crystal pinnacle
+  poly(g, [-0.1, -0.68, 0.1, -0.68, 0.02, -1.24, -0.02, -1.24]);
+  fillInk(g, upx, "#f0c242", 0.95);
+  g.beginPath();
+  g.arc(0, -1.28, 0.055, 0, TAU);
+  fillInk(g, upx, "#fff3b0", 0.7);
+}
+
+function paintDalada(g, upx) {
+  // Sri Dalada Maligawa: Kandy Lake moat + white bastion + Octagon Patthirippuwa + golden Kandyan roof
+  water(g, upx, 0.22);
+  // White wave-swell wall (Walakulu Bamma)
+  g.beginPath();
+  g.rect(-0.86, 0.04, 1.72, 0.2);
+  fillInk(g, upx, "#f2ece0", 0.9);
+  // Main sanctuary pavilion
+  g.beginPath();
+  g.rect(-0.62, -0.34, 0.86, 0.38);
+  fillInk(g, upx, "#efe5d2", 0.9);
+  // Double-tiered Kandyan roof (golden terracotta)
+  poly(g, [-0.74, -0.34, -0.5, -0.62, 0.14, -0.62, 0.34, -0.34]);
+  fillInk(g, upx, "#c87a24", 0.95);
+  poly(g, [-0.54, -0.62, -0.32, -0.92, -0.04, -0.92, 0.18, -0.62]);
+  fillInk(g, upx, "#eab944", 0.95);
+  // Octagon Patthirippuwa on the right
+  g.beginPath();
+  g.rect(0.24, -0.44, 0.44, 0.48);
+  fillInk(g, upx, "#f6f0e4", 0.95);
+  poly(g, [0.16, -0.44, 0.46, -0.92, 0.76, -0.44]);
+  fillInk(g, upx, "#b84524", 0.95);
+  // Golden finial
+  g.beginPath();
+  g.moveTo(0.46, -0.92); g.lineTo(0.46, -1.12);
+  g.strokeStyle = "#f7d460"; g.lineWidth = Math.max(1.4 / upx, 0.06); g.stroke();
+}
+
+function paintLotusTower(g, upx) {
+  // Colombo Lotus Tower over Beira Lake
+  water(g, upx, 0.22);
+  // Circular lotus base podium
+  g.beginPath();
+  g.ellipse(0, 0.2, 0.56, 0.14, 0, 0, TAU);
+  fillInk(g, upx, "#d6cfc2", 0.9);
+  // Slender fluted stalk
+  poly(g, [-0.11, 0.18, -0.06, -0.62, 0.06, -0.62, 0.11, 0.18]);
+  fillInk(g, upx, "#c4ccd4", 0.95);
+  // Glowing lotus-bud crown (magenta & gold petals)
+  g.beginPath();
+  g.moveTo(0, -0.54);
+  g.bezierCurveTo(-0.32, -0.64, -0.3, -0.92, 0, -1.06);
+  g.bezierCurveTo(0.3, -0.92, 0.32, -0.64, 0, -0.54);
+  g.closePath();
+  fillInk(g, upx, "#c72c6c", 1.0);
+  // Inner golden lotus petal highlight
+  g.beginPath();
+  g.moveTo(0, -0.58);
+  g.bezierCurveTo(-0.14, -0.68, -0.14, -0.9, 0, -1.02);
+  g.bezierCurveTo(0.14, -0.9, 0.14, -0.68, 0, -0.58);
+  g.closePath();
+  fillInk(g, upx, "#f4c852", 0.8);
+  // Spire antenna
+  g.beginPath();
+  g.moveTo(0, -1.06); g.lineTo(0, -1.36);
+  g.strokeStyle = "#f2e6c8"; g.lineWidth = Math.max(1.2 / upx, 0.05); g.stroke();
+}
+
+function paintGalleFort(g, upx) {
+  // Galle Dutch Fort: turquoise sea + coral-stone bastion wall + terracotta roofs + white Galle Lighthouse
+  water(g, upx, 0.2);
+  // Fortified coral-stone rampart wall
+  poly(g, [-0.9, 0.24, -0.82, -0.16, 0.82, -0.16, 0.9, 0.24]);
+  fillInk(g, upx, "#bfb49c", 1.0);
+  // Terracotta Dutch colonial roofs behind ramparts
+  poly(g, [-0.72, -0.16, -0.5, -0.44, -0.1, -0.44, 0.08, -0.16]);
+  fillInk(g, upx, "#b84a2a", 0.9);
+  // Iconic white Galle Lighthouse on right bastion
+  poly(g, [0.22, -0.16, 0.28, -0.94, 0.44, -0.94, 0.5, -0.16]);
+  fillInk(g, upx, "#f7f4ec", 1.0);
+  g.beginPath(); g.rect(0.26, -1.08, 0.2, 0.14);
+  fillInk(g, upx, "#f4d26a", 0.85);
+  poly(g, [0.22, -1.08, 0.36, -1.24, 0.5, -1.08]);
+  fillInk(g, upx, "#3a3430", 0.85);
+  // Lighthouse beam
+  g.fillStyle = "rgba(255,238,165,.42)";
+  poly(g, [0.46, -1.02, 0.96, -1.2, 0.96, -0.86]);
+  g.fill();
+}
+
+function paintWewa(g, upx) {
+  // Parakrama Samudra: ancient stone-bund tank reservoir + shimmering blue water + lotus & jungle bund
+  // Green embankment & distant hills
+  poly(g, [-0.94, 0.12, -0.62, -0.34, -0.18, -0.18, 0.32, -0.38, 0.94, 0.12]);
+  fillInk(g, upx, "#3b763e", 0.9);
+  // Shimmering royal reservoir water
+  g.beginPath();
+  g.ellipse(0, 0.06, 0.88, 0.26, 0, 0, TAU);
+  fillInk(g, upx, "#3c8ec4", 0.95);
+  // Stone-pitched ancient bund wall across front
+  poly(g, [-0.88, 0.22, -0.82, 0.06, 0.82, 0.06, 0.88, 0.22, 0.88, 0.36, -0.88, 0.36]);
+  fillInk(g, upx, "#c4b698", 1.0);
+  // Ancient stone bisokotuwa sluice gate
+  g.beginPath();
+  g.rect(-0.18, -0.06, 0.36, 0.34);
+  fillInk(g, upx, "#9e8f72", 0.95);
+  g.fillStyle = "#62b4e4";
+  g.fillRect(-0.08, 0.08, 0.16, 0.2);
+}
+
 const MOTIF_PAINT = {
+  sigiriya: paintSigiriya, stupa: paintStupa, dalada: paintDalada, lotus_tower: paintLotusTower,
+  galle_fort: paintGalleFort, wewa: paintWewa,
   peak: paintPeak,
   canyon: paintCanyon, forest: paintForest, desert: paintDesert, geyser: paintGeyser, coast: paintCoast, bridge: paintBridge,
   dam: paintDam, arch: paintSteelArch,

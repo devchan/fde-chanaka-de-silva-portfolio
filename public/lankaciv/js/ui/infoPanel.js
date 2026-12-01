@@ -109,6 +109,7 @@ export function showPanel(spec) {
   panel.setAttribute("aria-label", `${spec.kind === "state" ? "Province" : "City"}: ${spec.title}`);
   panel.innerHTML = `
     <div class="sheet-grip" aria-hidden="true"></div>
+    ${spec.heroHtml || ""}
     <div class="cp-head">
       <div class="stripe" style="background:${spec.stripe}"></div>
       <button class="icon-btn cp-close" aria-label="Close panel (Esc)" title="Close (Esc)">${icon("close", "✕", { size: 13 })}</button>

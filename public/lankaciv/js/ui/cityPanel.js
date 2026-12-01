@@ -1,6 +1,7 @@
 import { css } from "../color.js";
 import { esc } from "../format.js";
 import { isCapital } from "../world.js";
+import { flagImg, cityMedia, heroBannerHtml } from "../media.js";
 import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel, hidePanel } from "./infoPanel.js";
 
 /**
@@ -12,19 +13,25 @@ export function openCityPanel(city, ctx) {
   const owner = city.cell != null ? w.raw.owner[city.cell] : -1;
   const col = css(w.stateColor[owner] || [190, 190, 190]);
 
-  // The city's states as links to their state panels.
+  // The city's provinces as links to their province panels (with authentic provincial flag).
   const states = (city.states || [])
     .map((abbr) => ({ abbr, i: w.raw.states.findIndex((s) => s.abbr === abbr) }))
     .map(({ abbr, i }) => (i >= 0 && ctx.onState
-      ? `<button class="chip" data-state="${i}" title="Open ${esc(w.raw.states[i].name)}">${esc(abbr)}</button>`
-      : `<span class="chip">${esc(abbr)}</span>`))
+      ? `<button class="chip chip-flag" data-state="${i}" title="Open ${esc(w.raw.states[i].name)}">${flagImg(abbr, { cls: "lk-flag lk-flag-xs" })}<span>${esc(abbr)}</span></button>`
+      : `<span class="chip chip-flag">${flagImg(abbr, { cls: "lk-flag lk-flag-xs" })}<span>${esc(abbr)}</span></span>`))
     .join("");
 
   const growth = growthSpan(city, n);
+  const primaryProv = (city.states || [])[0] || "";
+  const heroHtml = heroBannerHtml(cityMedia(city), {
+    flag: isCapital(city) ? flagImg("LK", { cls: "lk-flag lk-flag-lg", alt: "Flag of Sri Lanka" }) : flagImg(primaryProv, { cls: "lk-flag lk-flag-lg" }),
+    badge: isCapital(city) ? "Capital" : primaryProv,
+  });
 
   showPanel({
     kind: "city",
     stripe: col,
+    heroHtml,
     title: city.name,
     titleHtml: `${isCapital(city) ? `<span class="cap" title="National capital">★</span> ` : ""}${esc(city.name)}`,
     sub: `${esc(city.full || "")}${states ? `<div class="chips">${states}</div>` : ""}`,

@@ -1,6 +1,7 @@
 import { css } from "../color.js";
 import { esc, popShort } from "../format.js";
 import { isCapital } from "../world.js";
+import { flagImg, provinceMedia, heroBannerHtml } from "../media.js";
 import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel } from "./infoPanel.js";
 
 /**
@@ -35,7 +36,9 @@ export function openStatePanel(idx, ctx) {
   showPanel({
     kind: "state",
     stripe: css(w.stateColor[idx] || [190, 190, 190]),
+    heroHtml: heroBannerHtml(provinceMedia(abbr), { flag: flagImg(abbr, { cls: "lk-flag lk-flag-lg", alt: `${name} flag` }), badge: abbr }),
     title: name,
+    titleHtml: `<span class="lk-title-row">${flagImg(abbr, { cls: "lk-flag lk-flag-inline", alt: `${name} flag` })}<span>${esc(name)}</span></span>`,
     sub: `${esc(abbr)}${geo.fips ? ` · Province ${esc(geo.fips)}` : ""}`,
     headExtra: hasEcon ? popLine(st, growthSpan(st, n)) : "",
     sections: [

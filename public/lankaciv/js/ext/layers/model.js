@@ -24,13 +24,13 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
  */
 export const WONDER_MOTIF_BY_ID = {
   // Sri Lanka heritage landmarks & national parks
-  "lk-sigiriya": "peak",
-  "lk-dalada": "rotunda",
-  "lk-galle-fort": "brickhall",
-  "lk-ruwanwelisaya": "obelisk",
-  "lk-parakrama": "dam",
+  "lk-sigiriya": "sigiriya",
+  "lk-dalada": "dalada",
+  "lk-galle-fort": "galle_fort",
+  "lk-ruwanwelisaya": "stupa",
+  "lk-parakrama": "wewa",
   "lk-victoria-dam": "dam",
-  "lk-lotus-tower": "obelisk",
+  "lk-lotus-tower": "lotus_tower",
   "lk-sinharaja": "forest",
   "lk-yala": "canyon",
   "lk-wilpattu": "forest",

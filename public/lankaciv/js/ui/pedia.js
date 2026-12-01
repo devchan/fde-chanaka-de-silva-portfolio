@@ -2,6 +2,7 @@
 import { resolveTables } from "../terrain.js";
 import { esc } from "../format.js";
 import { parseHex, luminance } from "../color.js";
+import { BRAND_CREST, flagImg } from "../media.js";
 import { icon, glyph } from "./icon.js";
 
 const COVER_ICON = { forest_deciduous: "l-forest", forest_evergreen: "l-forest", forest_mixed: "l-forest", cropland: "l-farmland", pasture: "l-farmland", urban: "l-developed" };
@@ -23,7 +24,13 @@ export function initPedia(data) {
 
   const pages = {
     "About this map": () => `
-      ${h2("pedia", "📖", "About this map")}
+      <div class="lk-pedia-banner">
+        <img class="lk-pedia-crest" src="${BRAND_CREST}" alt="LankaCiv Emblem" width="52" height="52">
+        <div class="lk-pedia-banner-copy">
+          <div class="lk-pedia-kicker">${flagImg("LK", { cls: "lk-flag lk-flag-xs" })} Democratic Socialist Republic of Sri Lanka</div>
+          <h2>LankaCiv Almanac</h2>
+        </div>
+      </div>
       <p>This is real Sri Lanka, drawn like a 4X strategy game. Every hex, river, road, railway, elevation, city, and
       statistic is built from open geospatial and public macroeconomic data, listed under <i>Sources</i>.</p>
       <h4>How it's built</h4>
@@ -49,6 +56,12 @@ export function initPedia(data) {
       ${h2("terrain", "🗺️", "Provinces")}
       <p>Click any land hex without a city to open its Province. Sri Lanka's 9 Provinces aggregate their 25 Districts and
       ${data.world.ds_divisions?.length || 323} mapped DS Divisions (${esc(data.nation.vintage)}${data.nation.gdp_vintage ? `; GDP from ${esc(data.nation.gdp_vintage)}` : ""}).</p>
+      <div class="lk-prov-grid">${(data.states || data.world.states || []).map((s) => `
+        <div class="lk-prov-card">
+          ${flagImg(s.abbr, { cls: "lk-flag lk-flag-md", alt: `${s.name} flag` })}
+          <div><b>${esc(s.name)}</b><span class="muted">${esc(s.abbr)}</span></div>
+        </div>`).join("")}
+      </div>
       <p><b>Ranks</b> ("#1 of 9") compare all 9 Provinces of Sri Lanka; 1 is the largest.</p>
       ${data.states ? "" : `<p class="muted">This data build has no states.json, so province panels show names and cities only.</p>`}`,
     Terrain: () => {
@@ -97,9 +110,9 @@ export function initPedia(data) {
       const cats = [...new Set(r.types.map((t) => t.category || "other"))];
       return `
       ${h2("resources", "⛏️", "Resources")}
-      <p>Resources mark the country's biggest power plants, mines and oil &amp; gas fields on the tiles where they are.
-      Only meaningful sites are shown: each type's threshold is in its description. When zoomed out, a hex shows its
-      highest-ranked resource; zoom in to see more. Press <b>R</b> to show or hide them.</p>
+      <p>Resources mark Sri Lanka's major power plants (hydro, coal, LNG/thermal, wind &amp; solar) and signature natural
+      endowments — Ceylon Tea, Blue Sapphires &amp; Gems, Ceylon Cinnamon, Vein Graphite, Pulmoddai Mineral Sands, and
+      Eppawala Phosphate. Press <b>R</b> to show or hide them.</p>
       ${cats.map((c) => `<h4>${esc(CATEGORY[c] || c)}</h4><table class="res-table">
         <tr><th></th><th>Type</th><th>What counts</th><th>Sites</th></tr>
         ${r.types.filter((t) => (t.category || "other") === c).map((t) => `<tr>
@@ -107,6 +120,38 @@ export function initPedia(data) {
           <td class="nm"><b>${esc(t.name)}</b>${t.unit ? `<br><span class="muted">value in ${esc(t.unit)}</span>` : ""}</td>
           <td>${esc(t.description || "")}<br><span class="muted">Source: ${esc(srcName(t.source))}</span></td>
           <td class="num">${count.get(t.id) || 0}</td></tr>`).join("")}</table>`).join("")}`;
+    },
+    "Wonders & Media": () => {
+      const showcase = [
+        ["lk-sigiriya", "Sigiriya Lion Rock Fortress", "CP", "UNESCO #202 · 5th-century royal citadel"],
+        ["lk-dalada", "Temple of the Sacred Tooth Relic", "CP", "UNESCO #450 · Sri Dalada Maligawa, Kandy"],
+        ["lk-galle-fort", "Galle Dutch Fort", "SP", "UNESCO #451 · 16th–17th c. fortified coastal town"],
+        ["lk-ruwanwelisaya", "Ruwanwelisaya Great Stupa", "NC", "UNESCO #200 · 140 BCE stupa, Anuradhapura"],
+        ["lk-parakrama", "Parakrama Samudra", "NC", "UNESCO #201 · 12th-century royal reservoir"],
+        ["lk-victoria-dam", "Victoria Hydroelectric Dam", "CP", "210 MW Mahaweli double-curvature arch dam"],
+        ["lk-lotus-tower", "Colombo Lotus Tower", "WP", "351.5 m · Tallest structure in South Asia"],
+        ["lk-sinharaja", "Sinharaja Forest Reserve", "SG", "UNESCO Biosphere Tropical Rainforest"],
+        ["lk-yala", "Yala National Park", "SP", "979 km² · Coastal dry-zone & leopard sanctuary"],
+        ["lk-wilpattu", "Wilpattu National Park", "NW", "1,317 km² · Natural villu lakes & forest"],
+        ["lk-horton", "Horton Plains National Park", "CP", "Central Highlands UNESCO cloud forest"],
+        ["lk-udawalawe", "Udawalawe National Park", "SG", "308 km² · Elephant sanctuary & reservoir"],
+        ["lk-peradeniya", "University of Peradeniya", "CP", "Flagship national research university"],
+        ["lk-colombo-uni", "University of Colombo", "WP", "Oldest Sri Lankan higher education institution"],
+        ["lk-moratuwa", "University of Moratuwa", "WP", "National engineering & technology university"],
+      ];
+      return `
+      ${h2("w-landmark", "🏛️", "Sri Lanka Wonders & Media")}
+      <p>Every Sri Lankan wonder, provincial crest, and signature city card is bundled locally under <code>web/assets/</code>
+      with bespoke SVG heraldry, 4X strategy illustrations, and Wikimedia Commons CC-BY-SA Sri Lanka photography.</p>
+      <div class="lk-wonder-gallery">${showcase.map(([id, title, prov, sub]) => `
+        <figure class="lk-wcard">
+          <img src="assets/wonders/${id}.webp" alt="${esc(title)}" loading="lazy">
+          <figcaption>
+            <div class="lk-wcard-top">${flagImg(prov, { cls: "lk-flag lk-flag-xs" })}<b>${esc(title)}</b></div>
+            <span class="muted">${esc(sub)}</span>
+          </figcaption>
+        </figure>`).join("")}
+      </div>`;
     },
     Sources: () => `
       ${h2("pedia", "📖", "Sources")}

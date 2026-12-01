@@ -4,6 +4,7 @@
 import { esc, compact, int, pct } from "../../format.js";
 import { FORT_KINDS, fortKind, WONDER_KINDS } from "../../render/art/sites.js";
 import { MODE_STYLE } from "../../render/art/improvements.js";
+import { wonderMedia, flagImg } from "../../media.js";
 
 const muted = (s) => `<span class="muted">${s}</span>`;
 const num = (n, d = 1) => (n == null || !Number.isFinite(n) ? "–" : compact(n));
@@ -73,18 +74,21 @@ export const tips = {
     const k = WONDER_KINDS[x.kind]?.name || "Wonder";
     const rule = m.data.wonders?.rules?.find((r) => r.id === x.rule);
     const mt = x.metrics || {};
-    const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}`];
+    const media = wonderMedia(x.id);
+    const thumb = media ? `<div class="lk-tip-card"><img src="${esc(media.src)}" alt="${esc(x.name)}" loading="eager"><span class="lk-tip-tag">${esc(k)}</span></div>` : "";
+    const fl = x.state ? flagImg(x.state, { cls: "lk-flag lk-flag-xs" }) : "";
+    const lines = [`${thumb}<div class="lk-tip-title">${fl}<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}</div>`];
     if (x.kind === "university") {
-      lines.push(`${esc(k)} · #${esc(x.rank)} by research spending`);
-      if (mt.rd_usd != null) lines.push(`R&amp;D ${usd(mt.rd_usd)} (FY${esc(mt.year)})${mt.federal_usd != null ? `, ${pct(mt.federal_usd / mt.rd_usd, 0)} federal` : ""}`);
-      if (mt.enrollment != null) lines.push(`${int(mt.enrollment)} students (12-month headcount, ${esc(mt.enrollment_year)})`);
+      lines.push(`${esc(k)} · #${esc(x.rank)} national research university`);
+      if (mt.rd_usd != null) lines.push(`R&amp;D ${usd(mt.rd_usd)} (FY${esc(mt.year)})${mt.federal_usd != null ? `, ${pct(mt.federal_usd / mt.rd_usd, 0)} public` : ""}`);
+      if (mt.enrollment != null) lines.push(`${int(mt.enrollment)} students (${esc(mt.enrollment_year)})`);
     } else if (x.curated) {
-      lines.push(`${esc(k)} · hand-picked (curated, not ranked by data)`);
-      if (mt.visits != null) lines.push(`${num(mt.visits)} recreation visits (${esc(mt.year)})`);
-      if (mt.designated) lines.push(`National Historic Landmark since ${esc(mt.designated)}`);
+      lines.push(`${esc(k)}${mt.nhl_ref ? ` · ${esc(mt.nhl_ref)}` : ""}`);
+      if (mt.note) lines.push(esc(mt.note));
+      if (mt.designated) lines.push(`Designated ${esc(mt.designated)}`);
     } else {
-      lines.push(`${esc(k)} · #${esc(x.rank)} by visits${mt.unit_type ? ` among ${esc(mt.unit_type === "National Park" ? "National Parks" : "other park units")}` : ""}`);
-      if (mt.visits != null) lines.push(`<b>${num(mt.visits)}</b> recreation visits (${esc(mt.year)})${mt.visits_of ? ` ${muted(`(${esc(mt.visits_of)})`)}` : ""}`);
+      lines.push(`${esc(k)} · #${esc(x.rank)} by visits${mt.unit_type ? ` (${esc(mt.unit_type)})` : ""}`);
+      if (mt.visits != null) lines.push(`<b>${num(mt.visits)}</b> annual visits (${esc(mt.year)})`);
       if (mt.area_km2 != null) lines.push(`${int(mt.area_km2)} km²`);
     }
     if (rule?.text) lines.push(muted(esc(rule.text)));
