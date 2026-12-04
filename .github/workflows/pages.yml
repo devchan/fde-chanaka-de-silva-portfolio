@@ -39,6 +39,9 @@ jobs:
         run: npm run lint
 
       - name: Build GitHub Pages export
+        env:
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT || 'https://api.chanakadesilva.dev/contact' }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGfmCqiOJl3fkzS-' }}
         run: npm run build:pages
 
       - name: Upload Pages artifact

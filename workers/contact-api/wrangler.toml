@@ -1,0 +1,16 @@
+name = "chanakadesilva-contact-api"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+
+routes = [
+  { pattern = "api.chanakadesilva.dev", custom_domain = true }
+]
+
+[[send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "chanakadesilva31@gmail.com"
+
+[vars]
+CONTACT_TO_EMAIL = "chanakadesilva31@gmail.com"
+CONTACT_FROM_EMAIL = "contact@chanakadesilva.dev"
+ALLOWED_ORIGINS = "https://chanakadesilva.dev,https://www.chanakadesilva.dev"

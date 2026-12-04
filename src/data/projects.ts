@@ -28,7 +28,7 @@ export const projects: ProjectCaseStudy[] = [
     metrics: [
       { label: "Sri Lanka land hexes", value: "4,069" },
       { label: "Admin units mapped", value: "9P / 25D / 323DS" },
-      { label: "Static bundle size", value: "2.8 MB" },
+      { label: "Static bundle size", value: "6.1 MB" },
       { label: "Backend servers", value: "0" },
     ],
     demoUrl: "/lankaciv/index.html",
@@ -76,13 +76,13 @@ export const projects: ProjectCaseStudy[] = [
       implementation: [
         "The ETL pipeline runs via uv with geopandas, shapely, h3, osmium, pandas, numpy, and requests. Trade corridors between Sri Lanka's 9 Provinces are routed along the real OSM road and rail hex graph using Dijkstra shortest paths.",
         "Sri Lanka's 15 Wonders (Sigiriya, Temple of the Tooth, Galle Fort, Ruwanwelisaya, Parakrama Samudra, Sinharaja Forest Reserve, Victoria Dam, Lotus Tower, Yala, Wilpattu, Horton Plains, Udawalawe, and the Universities of Peradeniya, Colombo, and Moratuwa) and 45 resource sites (Ceylon Tea, Blue Sapphires, Bogala Vein Graphite, Ceylon Cinnamon, Pulmoddai Mineral Sands, Eppawala Phosphate, and CEB hydro/coal/LNG/wind/solar plants) sit on their real coordinates.",
-        "The self-contained 2.8 MB static bundle lives in public/lankaciv/ and exports cleanly with Next.js static export for GitHub Pages.",
+        "The self-contained 6.1 MB static bundle lives in public/lankaciv/ and exports cleanly with Next.js static export for GitHub Pages.",
       ],
       results: [
         "4,069 real Sri Lanka land hexes validated strictly within Sri Lanka's geographic bounding box (lat 5.94°–9.82°N, lon 79.65°–81.86°E) with zero NaN or null coordinates.",
         "All 15 JSON contracts pass automated schema validation; headless Chromium E2E tests pass with HTTP 200, 0 console errors, 0 failed requests, and verified City View, Lens switching, and Explorer rendering.",
         "Complete localization audit verified 0 user-visible US strings remaining across the entire frontend, Share card generator, City View, and Advisors.",
-        "Ships as a 2.8 MB zero-backend static web app with instant CDN load times.",
+        "Ships as a 6.1 MB zero-backend static web app with instant CDN load times.",
       ],
       lessonsLearned: [
         "Compiling complex geospatial data offline into strict static JSON contracts eliminates an entire class of backend infrastructure, latency, and hosting costs.",

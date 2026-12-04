@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Download, Mail } from "lucide-react";
 import { LinkButton } from "@/components/shared/link-button";
 import { PageHero } from "@/components/shared/page-hero";
-import { Section, SectionHeading } from "@/components/ui/section";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Section, SectionHeading } from "@/components/ui/section";
 import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { competencies } from "@/data/skills";
 import { site } from "@/data/site";
+import { publicPath } from "@/lib/paths";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -25,10 +27,14 @@ export default function ResumePage() {
         description="A recruiter-friendly view of experience, projects, technical scope, and target roles. The download button points to the PDF resume path in the public site."
       >
         <div className="flex flex-wrap gap-3">
-          <LinkButton href={site.resumeUrl} size="lg">
+          <a
+            href={publicPath(site.resumeUrl)}
+            download
+            className={buttonVariants({ variant: "gradient", size: "lg" })}
+          >
             <Download className="h-4 w-4" />
             Download Resume
-          </LinkButton>
+          </a>
           <LinkButton href="/contact" variant="outline" size="lg">
             <Mail className="h-4 w-4" />
             Contact

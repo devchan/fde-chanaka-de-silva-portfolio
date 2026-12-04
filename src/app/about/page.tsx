@@ -21,6 +21,7 @@ export default function AboutPage() {
       <Section className="pb-8">
         <Reveal>
           <SectionHeading
+            as="h1"
             eyebrow="About"
             title="Engineer, architect, translator."
             description="I sit at the intersection of enterprise software and applied AI — turning ambiguous business problems into systems that survive production."

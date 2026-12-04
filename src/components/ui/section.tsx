@@ -18,11 +18,13 @@ export function SectionHeading({
   title,
   description,
   className,
+  as: Heading = "h2",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   className?: string;
+  as?: "h1" | "h2";
 }) {
   return (
     <div className={cn("mb-12 max-w-2xl", className)}>
@@ -31,7 +33,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-bold tracking-normal md:text-4xl">{title}</h2>
+      <Heading className="text-3xl font-bold tracking-normal md:text-4xl">{title}</Heading>
       {description && (
         <p className="mt-4 text-base leading-relaxed text-muted">{description}</p>
       )}
